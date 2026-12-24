@@ -1,0 +1,7 @@
+# Local or private media outputs
+.DS_Store
+Thumbs.db
+*.blend1
+*.blend2
+.local/
+private/
