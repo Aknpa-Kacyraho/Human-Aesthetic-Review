@@ -1,17 +1,16 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # Human Aesthetic Review
 
-**A human-in-the-loop aesthetic decision skill for AI coding agents.**  
-**面向 AI 开发 Agent 的人类参与式感官决策 Skill。**
+**A human-in-the-loop aesthetic decision skill for AI coding agents.**
 
 > Technical correctness is not the same as aesthetic satisfaction. AI can explore, implement, and test; the creator retains the final say on subjective experience.
 
-## Why / 为什么
+## Why
 
 AI agents can verify that code runs, assets load, and a render completes. Those checks cannot establish whether a face feels natural, a sound is satisfying, an interface looks right, or a game is fun. This skill adds a *human decision gate* only where subjective uncertainty matters, without turning ordinary engineering tasks into approval bureaucracy.
 
-AI 能验证程序运行、资源加载和渲染完成，但不能据此宣称画面自然、音乐好听、操作爽快或玩法有趣。本 Skill 在有实质感官不确定性时才设置人工决策门，不影响常规工程自主执行。
-
-## Workflow / 工作流程
+## Workflow
 
 ```text
 Classify task (objective / subjective / mixed)
@@ -41,7 +40,7 @@ Classify task (objective / subjective / mixed)
 
 **Approval rule:** `TECHNICAL_PASS` is never `USER_APPROVED`. `FINAL` requires both. Explicitly delegated aesthetic decisions use `FINAL_DELEGATED`, not fabricated human approval.
 
-## Install / 安装
+## Install
 
 Copy the **entire repository** (or at minimum `SKILL.md`) into your agent's skills folder, named `human-aesthetic-review`.
 
@@ -52,7 +51,7 @@ Copy the **entire repository** (or at minimum `SKILL.md`) into your agent's skil
 
 Check the current version's skill discovery paths and restart/reload the agent if necessary. This repository is an instruction skill, **not** a renderer or a ChatGPT browser plugin; your agent still needs project tools and access to generate previews.
 
-### Quick install with Git / Git 快速安装
+### Quick install with Git
 
 Windows (PowerShell):
 
@@ -70,7 +69,7 @@ git clone https://github.com/Aknpa-Kacyraho/Human-Aesthetic-Review.git ~/.agents
 git clone https://github.com/Aknpa-Kacyraho/Human-Aesthetic-Review.git ~/.config/opencode/skills/human-aesthetic-review
 ```
 
-### Optional global rule / 可选全局规则
+### Optional global rule
 
 Add to your agent's global `AGENTS.md` (if supported):
 
@@ -80,11 +79,11 @@ When a task contains substantial subjective visual, audio, animation, UX, narrat
 
 A web chatbot may use the same principles in project/custom instructions, but copying `SKILL.md` does not guarantee it will be automatically discovered there.
 
-## When to activate / 何时触发
+## When to activate
 
 Use for uncertain visual direction, character rendering, motion, camera language, music, sound design, game feel, prose voice, or repeated complaints like “looks weird” / “不好看” / “没有感觉”. Skip candidate generation for straightforward bug fixes, performance optimizations, and low-risk changes within an already approved direction.
 
-### What a decision package contains / 决策包
+### What a decision package contains
 
 - Preserved baseline; genuinely distinct, quality-screened alternatives (normally 2–4).
 - **Actual** preview files or runnable builds, not only prose or parameter names.
@@ -95,7 +94,7 @@ Use for uncertain visual direction, character rendering, motion, camera language
 
 See [`examples/mmd-eye-review.md`](examples/mmd-eye-review.md) and [`examples/game-feel-review.md`](examples/game-feel-review.md). Examples are **templates**, not claims that media files have been generated.
 
-## Core safeguards / 核心边界
+## Core safeguards
 
 - Never fabricate renders, playable builds, listening tests, or user approval.
 - Do not spend large amounts of compute or irreversible effort before direction approval.
@@ -105,19 +104,19 @@ See [`examples/mmd-eye-review.md`](examples/mmd-eye-review.md) and [`examples/ga
 - The user may explicitly delegate decisions, but delegation is recorded distinctly.
 - Never upload private project assets or personal feedback to an external service without authorization.
 
-## Repository contents / 项目文件
+## Repository contents
 
 ```text
-SKILL.md                      Agent instructions / Agent 指令
-README.md                     Bilingual quick start / 中英说明
-examples/                     Review templates / 评估示例
-CHANGELOG.md                  Version history / 版本变更
-CONTRIBUTING.md               Contribution guide / 贡献指南
+SKILL.md                      Agent instructions
+README.md                     Bilingual quick start
+examples/                     Review templates
+CHANGELOG.md                  Version history
+CONTRIBUTING.md               Contribution guide
 LICENSE                       MIT license
-.github/ISSUE_TEMPLATE/       Feedback template / 反馈模板
+.github/ISSUE_TEMPLATE/       Feedback template
 ```
 
-## Contribute / 参与贡献
+## Contribute
 
 Suggestions and real-world test reports are welcome. Please report the agent name/version, trigger scenario, what candidates were actually generated, how human feedback was handled, and whether the agent confused technical with aesthetic approval. Do not attach proprietary assets without permission.
 
